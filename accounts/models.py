@@ -7,17 +7,20 @@ from accounts.managers import CustomUserManager
 
 class CustomUser(AbstractBaseUser, PermissionsMixin):
     class Role(models.TextChoices):
-        ADMIN = 'admin', 'Admin'
-        EMPLOYER = 'employer', 'Employer'
-        CANDIDATE = 'candidate', 'Candidate'
+        ADMIN = "admin", "Admin"
+        EMPLOYER = "employer", "Employer"
+        CANDIDATE = "candidate", "Candidate"
 
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.CANDIDATE)
 
     class Gender(models.TextChoices):
-        MALE = 'male', 'Male'
-        FEMALE = 'female', 'Female'
-        OTHER = 'other', 'Other'
-    gender = models.CharField(max_length=20, choices=Gender.choices, default=Gender.MALE)
+        MALE = "male", "Male"
+        FEMALE = "female", "Female"
+        OTHER = "other", "Other"
+
+    gender = models.CharField(
+        max_length=20, choices=Gender.choices, default=Gender.MALE
+    )
 
     class MaritalStatus(models.TextChoices):
         SINGLE = "single", "Single"
@@ -25,7 +28,9 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         DIVORCED = "divorced", "Divorced"
         WIDOWED = "widowed", "Widowed"
 
-    marital_status = models.CharField(max_length=20, choices=MaritalStatus.choices, default=MaritalStatus.SINGLE)
+    marital_status = models.CharField(
+        max_length=20, choices=MaritalStatus.choices, default=MaritalStatus.SINGLE
+    )
 
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
@@ -43,17 +48,17 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     objects = CustomUserManager()
 
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['first_name', 'last_name', 'birth_date'] #noqa
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["first_name", "last_name", "birth_date"]  # noqa
 
-    class Meta: # type: ignore[reportIncompatibleVariableOverride]
-        db_table = 'user'
-        verbose_name = 'user'
-        verbose_name_plural = 'users'
+    class Meta:  # type: ignore[reportIncompatibleVariableOverride]
+        db_table = "user"
+        verbose_name = "user"
+        verbose_name_plural = "users"
 
     @property
     def full_name(self):
-        return f'{self.first_name} {self.last_name}'
+        return f"{self.first_name} {self.last_name}"
 
     def __str__(self):
         return self.full_name

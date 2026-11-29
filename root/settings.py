@@ -1,8 +1,9 @@
 import os
 import sys
-import certifi
-from pathlib import Path
 from datetime import timedelta
+from pathlib import Path
+
+import certifi
 
 os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
