@@ -1,0 +1,10 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "exclude": ["**/.venv", "**/node_modules", "**/migrations"],
+  "typeCheckingMode": "basic",
+  "reportAttributeAccessIssue": "none",
+  "reportIndexIssue": "none",
+  "reportArgumentType": "none",
+  "reportGeneralTypeIssues": "none"
+}
